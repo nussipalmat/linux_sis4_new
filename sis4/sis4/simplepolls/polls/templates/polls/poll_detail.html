@@ -1,0 +1,14 @@
+<h1>{{ poll.question }}</h1>
+
+<form method="post" action="/poll/{{ poll.id }}/vote/">
+  {% csrf_token %}
+  {% for c in poll.choices.all %}
+    <label>
+      <input type="radio" name="choice" value="{{ c.id }}">
+      {{ c.text }} ({{ c.votes }} votes)
+    </label><br>
+  {% endfor %}
+  <button type="submit">Vote</button>
+</form>
+
+<a href="/">Back</a>

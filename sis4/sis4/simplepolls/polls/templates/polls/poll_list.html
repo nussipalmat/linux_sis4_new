@@ -1,0 +1,10 @@
+<h1>All Polls</h1>
+<a href="/create/">Create Poll</a>
+
+<ul>
+  {% for poll in polls %}
+    <li><a href="/poll/{{ poll.id }}/">{{ poll.question }}</a></li>
+  {% empty %}
+    <li>No polls yet.</li>
+  {% endfor %}
+</ul>

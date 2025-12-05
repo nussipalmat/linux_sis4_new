@@ -1,0 +1,16 @@
+<h1>Create Poll</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Question:</label><br>
+    <input type="text" name="question" required><br><br>
+
+    <label>Choices:</label><br>
+    <input type="text" name="choices" placeholder="Option 1"><br>
+    <input type="text" name="choices" placeholder="Option 2"><br>
+    <input type="text" name="choices" placeholder="Option 3"><br>
+    <input type="text" name="choices" placeholder="Option 4"><br>
+
+    <button type="submit">Create</button>
+</form>
